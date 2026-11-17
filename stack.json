@@ -1,17 +1,18 @@
 {
   "version": 5,
-  "prev": "5051ac43ac5640708382fdf7f7980d404b394bee",
-  "head": "0d24b243927699e03d0899a44666773fe9483424",
-  "applied": [],
+  "prev": "26b0524d5a954d2696bb5e97140951e17775c18f",
+  "head": "f27bafc776232fd195b4303e9e703631f9fe2b8e",
+  "applied": [
+    "cmakewarn"
+  ],
   "unapplied": [
-    "cmakewarn",
     "indices",
     "depr"
   ],
   "hidden": [],
   "patches": {
     "cmakewarn": {
-      "oid": "0c8b9fc9efc822f944e21be9b4bedf06541f514f"
+      "oid": "f27bafc776232fd195b4303e9e703631f9fe2b8e"
     },
     "depr": {
       "oid": "3e85988637e09e17c9f830ad27fcb878ec5123d4"
