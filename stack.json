@@ -1,16 +1,20 @@
 {
   "version": 5,
-  "prev": "43d4ad9b2a77f9da6062a69676f1755be3bb73e5",
-  "head": "bbda1a07cae4302a8e23f60ab4b99e99bee307cd",
+  "prev": "8f3e7037393def6176d21b6bdaf545da12b9bedc",
+  "head": "60c7b99b476d95bf1e73a3d1154551d2d01f47ce",
   "applied": [
     "cmakewarn",
-    "depr"
+    "depr",
+    "Include-IAssignmentFinder.hpp"
   ],
   "unapplied": [
     "indices"
   ],
   "hidden": [],
   "patches": {
+    "Include-IAssignmentFinder.hpp": {
+      "oid": "60c7b99b476d95bf1e73a3d1154551d2d01f47ce"
+    },
     "cmakewarn": {
       "oid": "33d0f3b96fd8c33a4fcaf764224d0fb060cb7d0a"
     },
