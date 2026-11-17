@@ -91,116 +91,116 @@ public:
 
     parameters<kSize>() = params;
     covariance<kSize>() = cov;
+  }
+
+  VariableSizeMeasurement()                                          = delete;
+  VariableSizeMeasurement(const VariableSizeMeasurement&)            = default;
+  VariableSizeMeasurement(VariableSizeMeasurement&&)                 = default;
+  ~VariableSizeMeasurement()                                         = default;
+  VariableSizeMeasurement& operator=(const VariableSizeMeasurement&) = default;
+  VariableSizeMeasurement& operator=(VariableSizeMeasurement&&)      = default;
+
+  const Acts::SourceLink& sourceLink() const { return m_source; }
+
+  constexpr std::size_t size() const { return m_subspaceIndices.size(); }
+
+  bool contains(indices_t i) const {
+    return std::find(m_subspaceIndices.begin(), m_subspaceIndices.end(), i) != m_subspaceIndices.end();
+  }
+
+  std::size_t indexOf(indices_t i) const {
+    auto it = std::find(m_subspaceIndices.begin(), m_subspaceIndices.end(), i);
+    assert(it != m_subspaceIndices.end());
+    return std::distance(m_subspaceIndices.begin(), it);
+  }
+
+  const SubspaceIndices& subspaceIndices() const { return m_subspaceIndices; }
+
+  template <std::size_t dim>
+  requires (dim == kFullSize)
+  Acts::SubspaceIndices<dim> subspaceIndices() const {
+    Acts::SubspaceIndices<dim> result;
+    // Copy exactly dim elements (== size(), see assert above) so the compiler can
+    // prove the destination bound; copying the full runtime-sized range trips
+    // -Werror=array-bounds on GCC 15.
+    std::copy_n(m_subspaceIndices.begin(), dim, result.begin());
+    return result;
+  }
+
+  template <std::size_t dim>
+  requires (dim != kFullSize)
+  Acts::SubspaceIndices<dim> subspaceIndices() const {
+    std::abort();
+  }
+
+  Acts::BoundSubspaceIndices boundSubsetIndices() const {
+    Acts::BoundSubspaceIndices result = Acts::kBoundSubspaceIndicesInvalid;
+    std::copy(m_subspaceIndices.begin(), m_subspaceIndices.end(), result.begin());
+    return result;
+  }
+
+  template <std::size_t dim> ConstParametersVectorMap<dim> parameters() const {
+    assert(dim == size());
+    return ConstParametersVectorMap<dim>{m_params.data()};
+  }
+
+  template <std::size_t dim> ParametersVectorMap<dim> parameters() {
+    assert(dim == size());
+    return ParametersVectorMap<dim>{m_params.data()};
+  }
+
+  ConstEffectiveParametersVectorMap parameters() const {
+    return ConstEffectiveParametersVectorMap{m_params.data(), static_cast<Eigen::Index>(size())};
+  }
+
+  EffectiveParametersVectorMap parameters() {
+    return EffectiveParametersVectorMap{m_params.data(), static_cast<Eigen::Index>(size())};
+  }
+
+  template <std::size_t dim> ConstCovarianceMatrixMap<dim> covariance() const {
+    assert(dim == size());
+    return ConstCovarianceMatrixMap<dim>{m_cov.data()};
+  }
+
+  template <std::size_t dim> CovarianceMatrixMap<dim> covariance() {
+    assert(dim == size());
+    return CovarianceMatrixMap<dim>{m_cov.data()};
+  }
+
+  ConstEffectiveCovarianceMatrixMap covariance() const {
+    return ConstEffectiveCovarianceMatrixMap{m_cov.data(), static_cast<Eigen::Index>(size()),
+                                             static_cast<Eigen::Index>(size())};
+  }
+
+  EffectiveCovarianceMatrixMap covariance() {
+    return EffectiveCovarianceMatrixMap{m_cov.data(), static_cast<Eigen::Index>(size()),
+                                        static_cast<Eigen::Index>(size())};
+  }
+
+  FullParametersVector fullParameters() const {
+    FullParametersVector result = FullParametersVector::Zero();
+    for (std::size_t i = 0; i < size(); ++i) {
+      result[m_subspaceIndices[i]] = parameters()[i];
     }
+    return result;
+  }
 
-    VariableSizeMeasurement()                                          = delete;
-    VariableSizeMeasurement(const VariableSizeMeasurement&)            = default;
-    VariableSizeMeasurement(VariableSizeMeasurement&&)                 = default;
-    ~VariableSizeMeasurement()                                         = default;
-    VariableSizeMeasurement& operator=(const VariableSizeMeasurement&) = default;
-    VariableSizeMeasurement& operator=(VariableSizeMeasurement&&)      = default;
-
-    const Acts::SourceLink& sourceLink() const { return m_source; }
-
-    constexpr std::size_t size() const { return m_subspaceIndices.size(); }
-
-    bool contains(indices_t i) const {
-      return std::find(m_subspaceIndices.begin(), m_subspaceIndices.end(), i) != m_subspaceIndices.end();
-    }
-
-    std::size_t indexOf(indices_t i) const {
-      auto it = std::find(m_subspaceIndices.begin(), m_subspaceIndices.end(), i);
-      assert(it != m_subspaceIndices.end());
-      return std::distance(m_subspaceIndices.begin(), it);
-    }
-
-    const SubspaceIndices& subspaceIndices() const { return m_subspaceIndices; }
-
-    template <std::size_t dim>
-    requires (dim == kFullSize)
-    Acts::SubspaceIndices<dim> subspaceIndices() const {
-      Acts::SubspaceIndices<dim> result;
-      // Copy exactly dim elements (== size(), see assert above) so the compiler can
-      // prove the destination bound; copying the full runtime-sized range trips
-      // -Werror=array-bounds on GCC 15.
-      std::copy_n(m_subspaceIndices.begin(), dim, result.begin());
-      return result;
-    }
-
-    template <std::size_t dim>
-    requires (dim != kFullSize)
-    Acts::SubspaceIndices<dim> subspaceIndices() const {
-      std::abort();
-    }
-
-    Acts::BoundSubspaceIndices boundSubsetIndices() const {
-      Acts::BoundSubspaceIndices result = Acts::kBoundSubspaceIndicesInvalid;
-      std::copy(m_subspaceIndices.begin(), m_subspaceIndices.end(), result.begin());
-      return result;
-    }
-
-    template <std::size_t dim> ConstParametersVectorMap<dim> parameters() const {
-      assert(dim == size());
-      return ConstParametersVectorMap<dim>{m_params.data()};
-    }
-
-    template <std::size_t dim> ParametersVectorMap<dim> parameters() {
-      assert(dim == size());
-      return ParametersVectorMap<dim>{m_params.data()};
-    }
-
-    ConstEffectiveParametersVectorMap parameters() const {
-      return ConstEffectiveParametersVectorMap{m_params.data(), static_cast<Eigen::Index>(size())};
-    }
-
-    EffectiveParametersVectorMap parameters() {
-      return EffectiveParametersVectorMap{m_params.data(), static_cast<Eigen::Index>(size())};
-    }
-
-    template <std::size_t dim> ConstCovarianceMatrixMap<dim> covariance() const {
-      assert(dim == size());
-      return ConstCovarianceMatrixMap<dim>{m_cov.data()};
-    }
-
-    template <std::size_t dim> CovarianceMatrixMap<dim> covariance() {
-      assert(dim == size());
-      return CovarianceMatrixMap<dim>{m_cov.data()};
-    }
-
-    ConstEffectiveCovarianceMatrixMap covariance() const {
-      return ConstEffectiveCovarianceMatrixMap{m_cov.data(), static_cast<Eigen::Index>(size()),
-                                               static_cast<Eigen::Index>(size())};
-    }
-
-    EffectiveCovarianceMatrixMap covariance() {
-      return EffectiveCovarianceMatrixMap{m_cov.data(), static_cast<Eigen::Index>(size()),
-                                          static_cast<Eigen::Index>(size())};
-    }
-
-    FullParametersVector fullParameters() const {
-      FullParametersVector result = FullParametersVector::Zero();
-      for (std::size_t i = 0; i < size(); ++i) {
-        result[m_subspaceIndices[i]] = parameters()[i];
+  FullCovarianceMatrix fullCovariance() const {
+    FullCovarianceMatrix result = FullCovarianceMatrix::Zero();
+    for (std::size_t i = 0; i < size(); ++i) {
+      for (std::size_t j = 0; j < size(); ++j) {
+        result(m_subspaceIndices[i], m_subspaceIndices[j]) = covariance()(i, j);
       }
-      return result;
     }
+    return result;
+  }
 
-    FullCovarianceMatrix fullCovariance() const {
-      FullCovarianceMatrix result = FullCovarianceMatrix::Zero();
-      for (std::size_t i = 0; i < size(); ++i) {
-        for (std::size_t j = 0; j < size(); ++j) {
-          result(m_subspaceIndices[i], m_subspaceIndices[j]) = covariance()(i, j);
-        }
-      }
-      return result;
-    }
-
-  private:
-    Acts::SourceLink                          m_source;
-    SubspaceIndices                           m_subspaceIndices;
-    std::array<Scalar, kFullSize>             m_params{};
-    std::array<Scalar, kFullSize * kFullSize> m_cov{};
-  };
+private:
+  Acts::SourceLink                          m_source;
+  SubspaceIndices                           m_subspaceIndices;
+  std::array<Scalar, kFullSize>             m_params{};
+  std::array<Scalar, kFullSize * kFullSize> m_cov{};
+};
 
   using BoundVariableMeasurement = VariableSizeMeasurement<Acts::BoundIndices>;
 
