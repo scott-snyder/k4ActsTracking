@@ -1,12 +1,12 @@
 {
   "version": 5,
-  "prev": "46735f022e5acf68182a1aa96f12b49e5074843b",
-  "head": "33d0f3b96fd8c33a4fcaf764224d0fb060cb7d0a",
+  "prev": "1a93cac44f6bfa29e65a2a41038460554ea4d531",
+  "head": "711615796f7dff1a1545fcaa6acc5ccfeb5053be",
   "applied": [
-    "cmakewarn"
+    "cmakewarn",
+    "indices"
   ],
   "unapplied": [
-    "indices",
     "depr"
   ],
   "hidden": [],
@@ -18,7 +18,7 @@
       "oid": "3e85988637e09e17c9f830ad27fcb878ec5123d4"
     },
     "indices": {
-      "oid": "b66216563a5ecd8277f4e8a8d2447c8347538c6a"
+      "oid": "711615796f7dff1a1545fcaa6acc5ccfeb5053be"
     }
   }
 }
