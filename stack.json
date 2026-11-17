@@ -1,21 +1,20 @@
 {
   "version": 5,
-  "prev": "8c8d78688f914c750d4c8c8ed73f20c786cf812c",
-  "head": "bdc353fe38cb6bffd5facbdf37364713ff17c7ba",
+  "prev": "08b57888a4d711ed22477ba31a297db3b9d9591b",
+  "head": "a39c81b0e9dab5c327da5427b7d254a0ad3f9dca",
   "applied": [
     "cmakewarn",
-    "indices"
-  ],
-  "unapplied": [
+    "indices",
     "depr"
   ],
+  "unapplied": [],
   "hidden": [],
   "patches": {
     "cmakewarn": {
       "oid": "33d0f3b96fd8c33a4fcaf764224d0fb060cb7d0a"
     },
     "depr": {
-      "oid": "3e85988637e09e17c9f830ad27fcb878ec5123d4"
+      "oid": "a39c81b0e9dab5c327da5427b7d254a0ad3f9dca"
     },
     "indices": {
       "oid": "bdc353fe38cb6bffd5facbdf37364713ff17c7ba"
