@@ -1,11 +1,12 @@
 {
   "version": 5,
-  "prev": "91428fc32253b4500fd7f7c91de743554ba59add",
-  "head": "147305155148c41482c8e37abc9b53d32af9a9f7",
+  "prev": "69c8571b628f0e0608f3bafb71397562adc23ece",
+  "head": "b583c1a53ce9974c0b57b2fc707b365e4932273a",
   "applied": [
     "cmakewarn",
     "depr",
-    "indices"
+    "indices",
+    "adapt-to-the-acts-single-actor"
   ],
   "unapplied": [
     "Include-IAssignmentFinder.hpp"
@@ -20,6 +21,9 @@
     },
     "indices": {
       "oid": "147305155148c41482c8e37abc9b53d32af9a9f7"
+    },
+    "adapt-to-the-acts-single-actor": {
+      "oid": "b583c1a53ce9974c0b57b2fc707b365e4932273a"
     },
     "Include-IAssignmentFinder.hpp": {
       "oid": "002c0c675228903b796cc0760e8c51ab9d5f6609"
