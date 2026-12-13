@@ -1,31 +1,32 @@
 {
   "version": 5,
-  "prev": "b18997b6be61da8ccbb36b6947c7bf250c5b5c2f",
-  "head": "0d24b243927699e03d0899a44666773fe9483424",
-  "applied": [],
-  "unapplied": [
+  "prev": "ada6ae52fa73f889f78b857f47ce71349e0b64f2",
+  "head": "ad8d0810d4ed2825cccb0d2d0276208ec87325db",
+  "applied": [
     "cmakewarn",
     "depr",
     "indices",
-    "adapt-to-the-acts-single-actor",
     "Include-IAssignmentFinder.hpp"
+  ],
+  "unapplied": [
+    "adapt-to-the-acts-single-actor"
   ],
   "hidden": [],
   "patches": {
     "cmakewarn": {
-      "oid": "96b13d5d4c71c1b7f0aa54d98fa0a64d62a26c23"
+      "oid": "ddfd039cfcda00f7c99ec0371f5774882f70b8c6"
     },
     "depr": {
-      "oid": "f96f072723d5f3663c8c4d3be468c665ba8f7e23"
+      "oid": "22824a3ef78a05b58450e44a8ba7fee08902d996"
     },
     "indices": {
-      "oid": "147305155148c41482c8e37abc9b53d32af9a9f7"
+      "oid": "ab690e8711b9488d7577061c020618f8756c7d99"
+    },
+    "Include-IAssignmentFinder.hpp": {
+      "oid": "ad8d0810d4ed2825cccb0d2d0276208ec87325db"
     },
     "adapt-to-the-acts-single-actor": {
       "oid": "b583c1a53ce9974c0b57b2fc707b365e4932273a"
-    },
-    "Include-IAssignmentFinder.hpp": {
-      "oid": "002c0c675228903b796cc0760e8c51ab9d5f6609"
     }
   }
 }
