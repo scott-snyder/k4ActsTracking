@@ -1,11 +1,12 @@
 {
   "version": 5,
-  "prev": "94c8a7f00d77654389de31dc057e3b44274d018c",
-  "head": "6ec548c4b46ddcb552ee447607db7df0df8057cf",
+  "prev": "79f5dfcdf5e91c469df8dbd521a21431e33602cf",
+  "head": "b16050bcbfb86284c530f89212e5284bda614302",
   "applied": [
     "cmakewarn",
     "depr",
-    "adapt-to-the-acts-single-actor"
+    "adapt-to-the-acts-single-actor",
+    "faster-ckf-measurement"
   ],
   "unapplied": [
     "indices",
@@ -21,6 +22,9 @@
     },
     "adapt-to-the-acts-single-actor": {
       "oid": "6ec548c4b46ddcb552ee447607db7df0df8057cf"
+    },
+    "faster-ckf-measurement": {
+      "oid": "b16050bcbfb86284c530f89212e5284bda614302"
     },
     "indices": {
       "oid": "20b2e1f558fd2f46e0ca8d67d61c324fa8b55339"

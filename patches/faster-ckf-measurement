@@ -1,0 +1,22 @@
+Bottom: 08dae756d906cec8c6c651b5f3211cfc701c008c
+Top:    f7c9eec5872a200facb7f008029a0c36bf142c69
+Author: sss <sss@karma>
+Date:   2026-12-13 12:18:14 -0500
+
+Revert "Faster CKF measurement selection (#166)"
+
+This reverts commit 64aa1aeaebd8397e99d841aa6acb45ccab87d92f.
+
+* Select CKF measurements before creating track states
+
+* Shorten SelectingTrackStateCreator comments, remove unused cut defaults
+
+* pick up new signature from acts
+
+* Use ranges::sort for the candidates
+
+* Remove the CKF_SelectBeforeCreate option
+
+---------
+
+Co-authored-by: Federico Meloni <madb4ron@gmail.com>
