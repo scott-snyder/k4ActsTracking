@@ -72,6 +72,7 @@
 #include <array>
 #include <cmath>
 #include <filesystem>
+#include <format>
 #include <numbers>
 #include <string>
 #include <unordered_set>
@@ -389,7 +390,7 @@ StatusCode ActsGeoSvc::makeMaterialDecorator(std::shared_ptr<const Acts::IMateri
 
   const std::filesystem::path mapFile{m_materialMapFile.value()};
   if (!std::filesystem::exists(mapFile)) {
-    error() << fmt::format("The material map file '{}' does not exist.", mapFile.string()) << endmsg;
+    error() << std::format("The material map file '{}' does not exist.", mapFile) << endmsg;
     return StatusCode::FAILURE;
   }
 
@@ -399,17 +400,17 @@ StatusCode ActsGeoSvc::makeMaterialDecorator(std::shared_ptr<const Acts::IMateri
   try {
     if (mapFile.extension() == ".root") {
       ActsPlugins::RootMaterialDecorator::Config cfg;
-      cfg.fileName = mapFile.string();
+      cfg.fileName = mapFile;
       decorator = std::make_shared<const ActsPlugins::RootMaterialDecorator>(cfg, Acts::Logging::INFO);
     } else {
       decorator = std::make_shared<const JsonMaterialDecorator>(mapFile);
     }
   } catch (const std::exception& e) {
-    error() << fmt::format("Failed to read the material map '{}': {}", mapFile.string(), e.what()) << endmsg;
+    error() << std::format("Failed to read the material map '{}': {}", mapFile, e.what()) << endmsg;
     return StatusCode::FAILURE;
   }
 
-  info() << fmt::format("Decorating the tracking geometry with the material map from '{}'.", mapFile.string())
+  info() << std::format("Decorating the tracking geometry with the material map from '{}'.", mapFile)
          << endmsg;
   return StatusCode::SUCCESS;
 }
