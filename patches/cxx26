@@ -1,0 +1,9 @@
+Bottom: f7c9eec5872a200facb7f008029a0c36bf142c69
+Top:    f7c9eec5872a200facb7f008029a0c36bf142c69
+Author: sss <sss@karma>
+Date:   2026-12-14 15:15:47 -0500
+
+C++26 compatibility.
+
+std::filesystem::path::string() is deprecated in C++26.
+However, one usually doesn't need to explicitly call it.
